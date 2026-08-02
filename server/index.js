@@ -126,7 +126,7 @@ app.post('/api/ai/chat', (req, res) => {
 });
 
 // SPA Catch-all Route: Serve index.html for all non-API client routes (React Router support)
-app.get('*', (req, res) => {
+app.get('/{0,}', (req, res) => {
   res.sendFile(path.join(distPath, 'index.html'));
 });
 
