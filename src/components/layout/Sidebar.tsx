@@ -40,7 +40,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, mobileOpen, setMobi
     { name: 'Features', path: '/features', icon: Sparkles },
   ];
 
-  const govDashboardItems = [
+  interface NavItem {
+    name: string;
+    path: string;
+    icon: any;
+    badge?: string;
+    alert?: boolean;
+  }
+
+  const govDashboardItems: NavItem[] = [
     { name: 'Command Center', path: '/dashboard/government', icon: Activity, badge: 'LIVE' },
     { name: 'Complaint Portal', path: '/complaints', icon: FileText },
     { name: 'Traffic Telemetry', path: '/traffic', icon: Car },
@@ -51,19 +59,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, mobileOpen, setMobi
     { name: 'City Analytics', path: '/analytics', icon: BarChart3 },
   ];
 
-  const citizenDashboardItems = [
+  const citizenDashboardItems: NavItem[] = [
     { name: 'Citizen Portal', path: '/dashboard/citizen', icon: Users },
     { name: 'Report Civic Issue', path: '/complaints', icon: FileText },
     { name: 'AI City Assistant', path: '/ai-assistant', icon: Bot },
     { name: 'Live City Map', path: '/analytics', icon: Map },
   ];
 
-  const userItems = [
+  const userItems: NavItem[] = [
     { name: 'User Profile', path: '/profile', icon: User },
     { name: 'System Settings', path: '/settings', icon: Settings },
   ];
 
-  const currentNav = isGov ? govDashboardItems : citizenDashboardItems;
+  const currentNav: NavItem[] = isGov ? govDashboardItems : citizenDashboardItems;
 
   return (
     <>

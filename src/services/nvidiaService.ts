@@ -25,7 +25,8 @@ export async function sendNvidiaAIChat(
 
   console.log(`[DEBUG] [Client Service] Sending POST /api/chat request... Conversation: ${conversationId || 'default'}`);
 
-  const backendUrl = "http://localhost:5000/api/chat";
+  // Use relative endpoint so it works both locally and on Render production single server
+  const backendUrl = "/api/chat";
 
   try {
     const response = await fetch(backendUrl, {
